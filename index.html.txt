@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lightning ⚡️ McQueen & Sally</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mcqueen:#d9151d; /* kırmızı */
+    --sally:#5bb7ff;   /* mavi */
+    --dark:#0d0d0f;
+    --card:#ffffffee;
+  }
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color:#222;
+    overflow-x:hidden;
+    /* pist + bayrak havası */
+    background:
+      radial-gradient(1000px 500px at 70% -200px, rgba(255,255,255,.10), transparent 60%),
+      radial-gradient(900px 500px at 0% 120%, rgba(255,255,255,.08), transparent 60%),
+      linear-gradient(120deg, var(--mcqueen), var(--sally));
+  }
+  /* hafif kareli bayrak dokusu */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:
+      repeating-linear-gradient(45deg, rgba(0,0,0,.08) 0 12px, transparent 12px 24px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,.06) 0 12px, transparent 12px 24px);
+    mix-blend-mode: overlay;
+    pointer-events:none;
+  }
+  .wrap{
+    min-height:100%;
+    display:grid;
+    place-items:center;
+    padding:32px 16px;
+  }
+  .card{
+    width:min(900px, 92vw);
+    background:var(--card);
+    border-radius:22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+    overflow:hidden;
+    position:relative;
+  }
+  .hero{
+    padding:28px 22px 18px;
+    text-align:center;
+    background:
+      radial-gradient(1200px 300px at 50% -200px, rgba(255,255,255,.6), transparent 70%),
+      linear-gradient(90deg, var(--mcqueen), var(--sally));
+    color:white;
+  }
+  .badge{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,.2);
+    backdrop-filter: blur(4px);
+    font-size:13px;
+    letter-spacing:.3px;
+  }
+  h1{
+    margin:10px 0 6px;
+    font-size: clamp(28px, 6vw, 46px);
+    line-height:1.05;
+  }
+  .subtitle{opacity:.95; margin:0 0 8px; font-size:clamp(14px, 2.8vw, 18px)}
+  .lane{
+    display:flex; gap:12px; align-items:center; justify-content:center; margin:10px 0 14px;
+    font-weight:700;
+  }
+  .lane .mcqueen{color:#fff;background:rgba(0,0,0,.18); padding:6px 10px; border-radius:10px}
+  .lane .sally{color:#1b2a3a;background:#ffffff; padding:6px 10px; border-radius:10px}
+  .content{
+    padding:22px;
+    display:grid; gap:16px;
+  }
+  .note{
+    padding:16px;
+    border:2px dashed rgba(0,0,0,.12);
+    border-radius:14px;
+    background:#fff;
+  }
+  .actions{
+    display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;
+  }
+  button{
+    border:0;
+    padding:12px 16px;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s transform ease, .2s opacity ease, .2s box-shadow ease;
+  }
+  .btn-surprise{background:var(--mcqueen); color:white; box-shadow:0 8px 20px rgba(217,21,29,.35)}
+  .btn-gallery{background:var(--sally); color:#0b2533; box-shadow:0 8px 20px rgba(91,183,255,.35)}
+  button:active{transform:translateY(1px)}
+  details{
+    background:#fff;
+    border-radius:12px;
+    padding:14px 16px;
+    border:1px solid rgba(0,0,0,.08);
+  }
+  details[open]{box-shadow:0 10px 24px rgba(0,0,0,.08)}
+  summary{cursor:pointer; font-weight:700; outline:none}
+  .tiny{
+    font-size:13px; opacity:.85;
+  }
+
+  /* Uçuşan kalpler */
+  .heart{
+    position:fixed;
+    left:0; top:0;
+    will-change: transform, opacity;
+    pointer-events:none;
+    user-select:none;
+    font-size:16px;
+    animation: floatUp 1.2s ease-out forwards;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,.2));
+  }
+  @keyframes floatUp{
+    0%   { transform: translate(-50%, -50%) scale(.8) rotate(0deg);   opacity:1}
+    70%  { transform: translate(-50%, -120%) scale(1.15) rotate(20deg); opacity:.9}
+    100% { transform: translate(-50%, -220%) scale(.9) rotate(-10deg); opacity:0}
+  }
+
+  /* Mobil uyum */
+  @media (max-width:520px){
+    .lane{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card" id="stage">
+      <header class="hero">
+        <span class="badge">⚡️ Özel Sürpriz Site</span>
+        <h1>Lightning McQueen <span style="opacity:.9">❤️</span> Sally</h1>
+        <p class="subtitle">“Ka-Chow!” dediğinde kalbim gazı kökler 🚦</p>
+        <div class="lane" aria-hidden="true">
+          <div class="mcqueen">🏁 Şimşek McQueen</div>
+          <div class="sally">💙 Sally Carrera</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="note">
+          <p>Bu sayfa sadece <strong>sana</strong> özel. Fareyi oynat: kalplerin peşinden geldiğini göreceksin! ❤️</p>
+          <div class="actions">
+            <button class="btn-surprise" id="btnSurprise">Sürprizi Aç 💌</button>
+            <button class="btn-gallery" id="btnGallery">Mini Galeri 📸</button>
+          </div>
+        </div>
+
+        <details id="loveNote">
+          <summary>💌 Gizli Mesaj</summary>
+          <p style="margin-top:10px">
+            Sensiz geçen her saniye pit stop bekleyen bir yarış arabası gibi… 
+            Yanımdayken ise dünya rekoru kırıyorum. İyi ki varsın! 💖
+          </p>
+        </details>
+
+        <details id="gallery" style="display:none">
+          <summary>📸 Bizim Anlarımız (yer tutucu)</summary>
+          <p class="tiny">Kendi fotoğraflarını eklemek için, bu dosyayla aynı klasöre görsellerini koyup aşağıdaki <code>src</code> yollarını güncelle.</p>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:10px; margin-top:10px">
+            <!-- Kendi görsellerini buraya koy: mcqueen.jpg, sally.jpg, birlikte.jpg gibi -->
+            <img src="mcqueen.jpg" alt="McQueen (görselini ekle)" style="width:100%; border-radius:10px; aspect-ratio:1/1; object-fit:cover; background:#eee">
+            <img src="sally.jpg" alt="Sally (görselini ekle)" style="width:100%; border-radius:10px; aspect-ratio:1/1; object-fit:cover; background:#eee">
+            <img src="birlikte.jpg" alt="Birlikte (görselini ekle)" style="width:100%; border-radius:10px; aspect-ratio:1/1; object-fit:cover; background:#eee">
+          </div>
+        </details>
+
+        <p class="tiny">⚠️ Not: Resim kullanırsan telifine sahip olduğun veya ücretsiz/licence uygun görselleri ekle.</p>
+      </section>
+    </main>
+  </div>
+
+<script>
+/* ====== Kalpler: fare hareketinde uçsun ====== */
+(function(){
+  const HEARTS_PER_SECOND = 25;     // limit (performans için)
+  const STAGGER_MS = 1000 / HEARTS_PER_SECOND;
+  let last = 0;
+  let queued = 0;
+
+  function spawnHeart(x, y){
+    const el = document.createElement('div');
+    el.className = 'heart';
+    el.textContent = Math.random() < 0.12 ? '💙' : '❤️'; // arada Sally mavisi 💙
+    const size = 14 + Math.random() * 18;
+    el.style.fontSize = size + 'px';
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.transform += ` rotate(${(Math.random()*40-20).toFixed(1)}deg)`;
+    document.body.appendChild(el);
+    // animasyon bitince temizle
+    el.addEventListener('animationend', ()=> el.remove(), {once:true});
+  }
+
+  function onMove(e){
+    const now = performance.now();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+    // hızlı hareketlerde hoş bir iz bırakması için ufak kuyruk
+    if (now - last > STAGGER_MS){
+      spawnHeart(clientX, clientY);
+      last = now;
+      queued = 0;
+    } else {
+      // bir tane kuyruğa al
+      if (!queued){
+        queued = 1;
+        const delay = STAGGER_MS - (now - last);
+        setTimeout(()=> {
+          spawnHeart(clientX, clientY);
+          last = performance.now();
+          queued = 0;
+        }, delay);
+      }
+    }
+  }
+
+  window.addEventListener('pointermove', onMove, {passive:true});
+  window.addEventListener('touchmove', onMove, {passive:true});
+})();
+
+/* ====== Butonlar / Sürpriz ====== */
+const btnSurprise = document.getElementById('btnSurprise');
+const note = document.getElementById('loveNote');
+btnSurprise.addEventListener('click', ()=>{
+  // aç/kapat + minik kalp patlaması
+  note.open = !note.open;
+  const rect = btnSurprise.getBoundingClientRect();
+  for(let i=0;i<12;i++){
+    const x = rect.left + rect.width/2 + (Math.random()*60-30);
+    const y = rect.top + rect.height/2 + (Math.random()*20-10);
+    setTimeout(()=> {
+      const el = document.createElement('div');
+      el.className='heart';
+      el.textContent = i%5===0 ? '💙' : '❤️';
+      el.style.left = x + 'px';
+      el.style.top  = y + 'px';
+      el.style.fontSize = (12 + Math.random()*20) + 'px';
+      el.style.animationDuration = (0.9 + Math.random()*0.6) + 's';
+      document.body.appendChild(el);
+      el.addEventListener('animationend', ()=> el.remove(), {once:true});
+    }, i*30);
+  }
+});
+
+const btnGallery = document.getElementById('btnGallery');
+const gallery = document.getElementById('gallery');
+btnGallery.addEventListener('click', ()=>{
+  gallery.style.display = gallery.style.display === 'none' ? 'block' : 'none';
+  if (gallery.style.display === 'block') gallery.open = true;
+});
+
+/* ====== Eğlencelik: Space tuşu ile "Ka-Chow!" ====== */
+window.addEventListener('keydown', (e)=>{
+  if (e.code === 'Space'){
+    const toast = document.createElement('div');
+    toast.textContent = 'Ka–Chow! ⚡️';
+    Object.assign(toast.style, {
+      position:'fixed', left:'50%', top:'14%', transform:'translate(-50%, -50%)',
+      background:'white', padding:'10px 16px', borderRadius:'12px',
+      boxShadow:'0 10px 24px rgba(0,0,0,.2)', fontWeight:'700', zIndex:9999, opacity:'0'
+    });
+    document.body.appendChild(toast);
+    requestAnimationFrame(()=>{
+      toast.style.transition='opacity .25s ease, transform .25s ease';
+      toast.style.opacity='1'; toast.style.transform='translate(-50%,-50%) scale(1.02)';
+      setTimeout(()=>{
+        toast.style.opacity='0'; toast.style.transform='translate(-50%,-50%) scale(.96)';
+        setTimeout(()=>toast.remove(), 250);
+      }, 800);
+    });
+  }
+});
+</script>
+</body>
+</html>
